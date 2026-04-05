@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add to cart</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            width: 100%;
+            margin-bottom: 30px;
+        }
+
+        .cart-card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 300px;
+        }
+
+        .cart-card img {
+            width: 200px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .cart-card p {
+            color: #555;
+            font-size: 16px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="cart-card">
+        <h1>Cart</h1>
+        {% for item in products %}
+          {% if item.username == username %}
+            <p>{{item.productID.name}}</p><br>
+            <img src="{{item.productID.image.url}}" width="200"><br>
+            <p>{{item.productID.price}}</p>
+          {% endif %}  
+        {% endfor %}
+    </div>
+</body>
+</html>
