@@ -41,8 +41,6 @@ def cart(request,username,id):
     products = Products_List.objects.get(id=id)
     data = CartDB.objects.create(username=username,productID=products)
     data.save()
-    # users = CartDB.objects.all()
-    # return render(request, 'add_to_cart.html', {'products':users, 'username':username}) 
     return redirect('home',username=username)
 
 def view_Cart(request,username):
