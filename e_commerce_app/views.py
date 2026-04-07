@@ -1,5 +1,5 @@
 from django.shortcuts import render,redirect
-from .models import Products_List,Register_Form,CartDB
+from .models import Products_List,Register_Form,CartDB,order_list
 # Create your views here.
 
 def register(request):
@@ -13,7 +13,7 @@ def register(request):
             password = request.POST.get('password')
             data = Register_Form.objects.create(name=name,username=username,email=email,phone=phone,password=password)
             data.save()
-            return redirect('home', {'username':username})
+            return redirect('home', username)
     except:
         message = 'username or email vailid please use different name!'
 
@@ -26,7 +26,7 @@ def login(request):
         password = request.POST.get('password')
         try:
             if Register_Form.objects.get(username=username,password=password):
-                return redirect('home', {'username':username})
+                return redirect('home', username)
         except:
             message = 'Invailid username or password'
     return render(request, 'login.html', {'message':message})        
@@ -45,7 +45,21 @@ def cart(request,username,id):
 
 def view_Cart(request,username):
     users = CartDB.objects.filter(username=username)
-    return render(request, 'view_Cart.html', {'products':users, 'username':username})  
+    return render(request, 'view_Cart.html', {'products':users, 'username':username}) 
+
+def remove_product(request,username,id):
+    data = CartDB.objects.filter(username=username,productID=id)
+    data.delete()
+    return redirect('view_Cart',username) 
+
+def order_product(request,username,id):
+    productid = Products_List.objects.get(id=id)
+    if request.method=='POST':
+        quantities = request.POST.get('quantities')
+        data = order_list.objects.create(user=username,productid=productid,quantities=quantities)
+        data.save()
+        return redirect('home', username)
+    return render(request, 'payment.html')      
 
 
 

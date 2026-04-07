@@ -27,6 +27,8 @@ urlpatterns = [
     path('home/<str:username>/', views.home, name='home'),
     path('add-to-cart/<str:username>/<int:id>/', views.cart, name='add_to_cart'),
     path('view-cart/<str:username>/', views.view_Cart, name='view_Cart'),
+    path('remove-product/<str:username>/<int:id>/',views.remove_product, name='remove_product'),
+    path('buy-product/<str:username>/<int:id>/', views.order_product, name='buy_product'),
     ]
 
 if settings.DEBUG:

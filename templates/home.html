@@ -68,17 +68,17 @@
             background-color: #1b29ec;
         }
 
-        /* Cart button */
         .cart-btn {
-            display: block;
-            width: 200px;
-            margin: 30px auto 0 auto; /* centered below products */
-            padding: 12px 0;
-            background-color: #f7a8b8;
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 150px;
+            padding: 10px 0;
+            background: linear-gradient(90deg, #ff7e5f, #feb47b);
             color: white;
             border: none;
             border-radius: 10px;
-            font-size: 18px;
+            font-size: 16px;
             font-weight: bold;
             cursor: pointer;
             text-align: center;
@@ -87,19 +87,44 @@
         }
 
         .cart-btn:hover {
-            background-color: #ff6f91;
+            background: linear-gradient(90deg, #ff6f61, #ffb37b);
         }
 
-        /* Ensure links look like buttons */
+        
         .cart-btn a {
             text-decoration: none;
             color: white;
             display: block;
         }
+
+        
+        .logout-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            padding: 10px 20px;
+            background: linear-gradient(90deg, #6a11cb, #2575fc);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        .logout-btn:hover {
+            background: linear-gradient(90deg, #5b0ebf, #1f5ddb);
+        }
     </style>
 </head>
 <body>
     <h1>Home Page</h1>
+
+   
+    <a href="{% url 'register' %}" class="logout-btn">Logout</a>
+
     <div class="products-container">
         {% for product in products %}
         <div class="product-card">
@@ -108,7 +133,7 @@
             <p>{{product.description}}</p>
             <p>₹{{product.price}}</p>
             <a href="{% url 'add_to_cart' username product.id %}"><button>🛒 Add to cart</button></a>
-            <button>Buy</button> 
+            <a href="{% url 'buy_product' username product.id %}"><button>Buy</button></a> 
         </div>
         {% endfor %}
     </div>
